@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add/Edit Medicine</title>
+    <style>
+        body { font-family: Arial; padding:30px; }
+        input { width:100%; padding:10px; margin-bottom:15px; }
+        button { padding:10px; background:#1976d2; color:white; border:none; }
+    </style>
+</head>
+<body>
+
+<h2>Add / Edit Medicine</h2>
+
+<form th:action="@{/medicine/save}" th:object="${medicine}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <input type="text" placeholder="Medicine Name" th:field="*{name}">
+    <input type="text" placeholder="Company" th:field="*{company}">
+    <input type="text" placeholder="Category" th:field="*{category}">
+    <input type="number" placeholder="Quantity" th:field="*{quantity}">
+    <input type="number" placeholder="Price" th:field="*{price}">
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

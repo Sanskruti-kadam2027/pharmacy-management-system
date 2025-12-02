@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Medicines</title>
+    <style>
+        body { font-family: Arial; padding:20px; background:#fafafa; }
+        table { width:100%; border-collapse:collapse; margin-top:20px;}
+        th, td { border:1px solid #ccc; padding:8px; text-align:left; }
+        th { background:#1976d2; color:white; }
+        .form-box { background:white; padding:20px; width:400px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+        input { width:100%; padding:8px; margin:8px 0; }
+        button { padding:10px; background:#1976d2; color:white; border:none; border-radius:5px; width:100%; }
+        a { color:red; }
+    </style>
+</head>
+<body>
+
+<h2>Add Medicine</h2>
+
+<div class="form-box">
+    <form action="/medicine/save" method="post">
+        <input type="text" name="name" placeholder="Medicine Name" required />
+        <input type="text" name="company" placeholder="Company" required />
+        <input type="text" name="category" placeholder="Category" required />
+        <input type="number" name="price" placeholder="Price" required />
+        <input type="number" name="quantity" placeholder="Quantity" required />
+        <input type="date" name="expiryDate" required />
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+<h2>Medicine List</h2>
+
+<table>
+    <tr>
+        <th>ID</th><th>Name</th><th>Company</th><th>Category</th>
+        <th>Price</th><th>Qty</th><th>Expiry</th><th>Delete</th>
+    </tr>
+
+    <tr th:each="m : ${list}">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.company}"></td>
+        <td th:text="${m.category}"></td>
+        <td th:text="${m.price}"></td>
+        <td th:text="${m.quantity}"></td>
+        <td th:text="${m.expiryDate}"></td>
+        <td><a th:href="@{'/medicine/delete/' + ${m.id}}">Delete</a></td>
+    </tr>
+</table>
+
+</body>
+</html>

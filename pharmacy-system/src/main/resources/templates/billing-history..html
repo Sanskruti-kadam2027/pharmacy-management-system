@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bill History</title>
+</head>
+<body>
+
+<h2>Billing History</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Medicine</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+
+    <tr th:each="b : ${bills}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.medicineName}"></td>
+        <td th:text="${b.quantity}"></td>
+        <td th:text="${b.price}"></td>
+        <td th:text="${b.totalAmount}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

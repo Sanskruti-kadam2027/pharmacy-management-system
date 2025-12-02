@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pharmacy Dashboard</title>
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
+
+        body {
+            display:flex;
+            background:#f2f5ff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width:240px;
+            background:#1e88e5;
+            height:100vh;
+            color:white;
+            padding:20px;
+        }
+
+        .logo {
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:30px;
+        }
+
+        .menu a {
+            display:block;
+            padding:12px;
+            color:white;
+            text-decoration:none;
+            margin:10px 0;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        .menu a:hover {
+            background:#1565c0;
+        }
+
+        /* Main Area */
+        .main {
+            flex:1;
+            padding:25px;
+        }
+
+        .header {
+            font-size:28px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        /* Cards */
+        .cards {
+            display:flex;
+            gap:20px;
+            margin-bottom:30px;
+        }
+
+        .card {
+            width:260px;
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 6px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover {
+            transform:translateY(-5px);
+        }
+
+        .card-title {
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .card-sub {
+            color:gray;
+            margin:8px 0 15px 0;
+        }
+
+        .open-btn {
+            padding:8px 15px;
+            background:#1e88e5;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+        }
+
+        /* Chart Box Placeholder */
+        .chart-box {
+            background:white;
+            height:300px;
+            border-radius:15px;
+            box-shadow:0 6px 15px rgba(0,0,0,0.1);
+            padding:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo">💊 Pharmacy</div>
+
+    <div class="menu">
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/medicine">💼 Medicines</a>
+        <a href="/billing">🧾 Billing</a>
+        <a href="/reports">📊 Reports</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <h1>Welcome, <span th:text="${username}"></span> 👋</h1>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-title">Total Medicines</div>
+            <div class="card-sub">View & Manage Stock</div>
+            <a class="open-btn" href="/medicine">Open</a>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Billing</div>
+            <div class="card-sub">Make New Sale</div>
+            <a class="open-btn" href="/billing">Open</a>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Reports</div>
+            <div class="card-sub">Sales Analytics</div>
+            <a class="open-btn" href="/reports">Open</a>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h3>📊 Sales Overview (Coming Soon)</h3>
+    </div>
+
+</div>
+
+</body>
+</html>
